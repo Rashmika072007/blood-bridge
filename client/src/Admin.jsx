@@ -1,8 +1,7 @@
 
 
 import { useCallback, useEffect, useState } from "react";
-
-const API_URL = "http://localhost:3000/api/admin";
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/admin`;
 const TOKEN_KEY = "bb_admin_token";
 
 function Admin() {

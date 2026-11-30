@@ -26,8 +26,41 @@ const donorSchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
+
+    // Precise location for nearby donor searches
+    location: {
+      type: {
+        type: String,
+        enum: ["Point"],
+        default: undefined,
+      },
+      coordinates: {
+        type: [Number],
+        default: undefined,
+        validate: {
+          validator: function (coordinates) {
+            if (coordinates === undefined) return true;
+
+            return (
+              coordinates.length === 2 &&
+              Number.isFinite(coordinates[0]) &&
+              Number.isFinite(coordinates[1]) &&
+              coordinates[0] >= -180 &&
+              coordinates[0] <= 180 &&
+              coordinates[1] >= -90 &&
+              coordinates[1] <= 90
+            );
+          },
+          message: "Coordinates must be [longitude, latitude].",
+        },
+      },
+    },
   },
   { timestamps: true }
 );
 
+// Index for efficient nearby-location searches
+donorSchema.index({ location: "2dsphere" });
+
 module.exports = mongoose.model("Donor", donorSchema);
+

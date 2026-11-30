@@ -7,6 +7,7 @@ require("dotenv").config();
 // Import donor routes
 const donorRoutes = require("./routes/donors");
 const adminRoutes = require("./routes/admin");
+const hospitalRoutes = require("./routes/hospitals");
 
 const app = express();
 
@@ -14,6 +15,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(express.static("public"));
+app.use("/api/hospitals", hospitalRoutes);
 
 // Health check route
 app.get("/api/health", (req, res) => {
